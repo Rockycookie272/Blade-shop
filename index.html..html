@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLADE SHOP | Minecraft Crate Keys</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29121c,#090b10 60%);color:#f7f7fb;font:16px system-ui,sans-serif}header{text-align:center;padding:28px 12px;border-bottom:1px solid #303746}.logo{font-size:clamp(38px,9vw,58px);font-weight:1000;letter-spacing:3px;text-shadow:0 0 20px #ff345b}.logo span{color:#ff345b}header p,.muted{color:#aab2c0}main{max-width:950px;margin:28px auto;padding:0 14px}.intro{text-align:center}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.product,.cart{background:#151a25;border:1px solid #303746;border-radius:15px;padding:19px}.emoji{font-size:34px}.product h2{margin:8px 0 0}.price{font-size:25px;font-weight:900;margin:10px 0}button{border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer}.add{background:#ff345b;color:white;width:100%}.cart{margin-top:20px}.cartrow,.total{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #303746}.total{font-size:22px;font-weight:900;border:0}.checkout{width:100%;background:#20c66b;color:#06140b;font-size:17px}.clear{width:100%;margin-top:9px;background:#30394a;color:white}.note{font-size:13px;color:#aab2c0}footer{text-align:center;color:#8993a3;padding:24px;font-size:12px}
+</style></head>
+<body><header><div class="logo">BLADE <span>SHOP</span></div><p>Minecraft crate keys • Quick and easy</p></header>
+<main><section class="intro"><h1>Choose your keys</h1><p class="muted">Add keys to your cart, then check out using Cash App.</p></section>
+<section class="products">
+<article class="product"><div class="emoji">🗝️</div><h2>Common Key</h2><p class="muted">Bundle of 5 keys</p><div class="price">$1.00</div><button class="add" onclick="add('Common Key (5)',1)">Add bundle</button></article>
+<article class="product"><div class="emoji">💠</div><h2>Prime Key</h2><p class="muted">Single key</p><div class="price">$3.00</div><button class="add" onclick="add('Prime Key',3)">Add to cart</button></article>
+<article class="product"><div class="emoji">🩸</div><h2>Crimson Key</h2><p class="muted">Single key</p><div class="price">$3.00</div><button class="add" onclick="add('Crimson Key',3)">Add to cart</button></article>
+<article class="product"><div class="emoji">🥇</div><h2>Gold Key</h2><p class="muted">Single key</p><div class="price">$3.00</div><button class="add" onclick="add('Gold Key',3)">Add to cart</button></article>
+<article class="product"><div class="emoji">🔮</div><h2>Amethyst Key</h2><p class="muted">Single key</p><div class="price">$4.50</div><button class="add" onclick="add('Amethyst Key',4.5)">Add to cart</button></article>
+</section>
+<section class="cart"><h2>🛒 Your cart</h2><div id="items" class="muted">Your cart is empty.</div><div class="total"><span>Total</span><span id="total">$0.00</span></div><button class="checkout" onclick="checkout()">Checkout with Cash App</button><button class="clear" onclick="clearCart()">Clear cart</button><p class="note">Cash App: <b>$srtpza</b>. Checkout prepares your order and opens Cash App. Payment and key delivery must be confirmed by the seller.</p><p id="order" class="note"></p></section></main>
+<footer>Independent fan shop; not affiliated with Mojang or Microsoft. Minecraft is a trademark of its owner.</footer>
+<script>
+const cart=[];const money=n=>'$'+n.toFixed(2);
+function add(name,price){let x=cart.find(i=>i.name===name);if(x)x.qty++;else cart.push({name,price,qty:1});render()}
+function removeItem(name){let i=cart.findIndex(x=>x.name===name);if(i>=0){cart[i].qty--;if(!cart[i].qty)cart.splice(i,1)}render()}
+function render(){let e=document.getElementById('items');e.innerHTML=cart.length?cart.map(x=>`<div class="cartrow"><span>${x.name} × ${x.qty}</span><span>${money(x.price*x.qty)} <button onclick="removeItem('${x.name}')">Remove</button></span></div>`).join(''):'Your cart is empty.';document.getElementById('total').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0))}
+function clearCart(){cart.length=0;render()}
+function checkout(){if(!cart.length){alert('Add a key first!');return}let total=cart.reduce((s,x)=>s+x.price*x.qty,0);let summary='BLADE SHOP ORDER\n'+cart.map(x=>`${x.name} × ${x.qty} — ${money(x.price*x.qty)}`).join('\n')+'\nTOTAL: '+money(total)+'\nCash App: $srtpza';document.getElementById('order').textContent=summary+'\n\nCopy this order summary, then complete payment in Cash App.';if(navigator.clipboard)navigator.clipboard.writeText(summary).catch(()=>{});window.open('https://cash.app/$srtpza','_blank')}
+render();
+</script></body></html>
